@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keysh: musical key detection for audio files</title>
+<meta name="description" content="Keysh is a free, open-source musical key detector for audio files: a 0.5 MB model that runs on any CPU and reports the key, Camelot code, confidence, opening and closing keys and tuning. pip install keysh.">
+<link rel="canonical" href="https://dmckean44.github.io/keysh/">
+<style>
+:root { --bg: #fbfaf7; --fg: #1f1d1a; --muted: #6a645b; --line: #e4dfd5; --accent: #9a4a12; --code: #f1ede5; }
+@media (prefers-color-scheme: dark) { :root { --bg: #161513; --fg: #ece8e1; --muted: #a39b8f; --line: #34302a; --accent: #e59a5e; --code: #23211d; } }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0;
+       padding: 32px max(16px, env(safe-area-inset-left)) 64px max(16px, env(safe-area-inset-right)); }
+main { max-width: 720px; margin: 0 auto; }
+h1 { font-size: 2rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+p, li { max-width: 68ch; }
+a { color: var(--accent); }
+.lead { color: var(--muted); margin-top: 0; }
+pre, code { background: var(--code); border-radius: 6px; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+pre { padding: 12px 14px; overflow-x: auto; }
+code { padding: 1px 5px; }
+pre code { padding: 0; background: none; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+.wrap { overflow-x: auto; }
+.links a { margin-right: 1rem; }
+footer { color: var(--muted); font-size: 14px; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Keysh</h1>
+<p class="lead">Musical key detection for audio files. Free and open source.</p>
+<p class="links"><a href="https://github.com/dmckean44/keysh">GitHub</a><a href="https://pypi.org/project/keysh/">PyPI</a><a href="https://github.com/dmckean44/keysh/blob/main/MODEL_CARD.md">Model card</a></p>
+
+<p>Keysh estimates the key of a song. It's a small neural network (128,000 weights, a 0.5 MB file) that analyses a
+song in about 0.1-0.15 s on one CPU thread, plus decoding. Along with the key it reports how confident it is, the next
+most likely key, the keys of the first and last 30 seconds, and how far the recording is from A440 tuning. It reads
+FLAC, WAV, AIFF, OGG, Opus and MP3.</p>
+
+<pre><code>$ keysh "Rebel Yell/07 - Crank Call.flac"
+Rebel Yell/07 - Crank Call.flac   E   12B   0.40 (parallel Em 0.37)   open E   close Em   +5 cents</code></pre>
+
+<h2>Install</h2>
+<pre><code>pip install keysh
+keysh song.flac
+keysh --json ~/Music          # a whole folder, one JSON object per song
+keysh --jobs 4 ~/Music        # several files at once</code></pre>
+
+<h2>Compared with DJ software</h2>
+<p>On the GiantSteps club-music previews, scored against Kuartz's
+<a href="https://kuartz.app/learn/key-detection-benchmark/">November 2026 benchmark</a> with their labels and scoring:</p>
+<div class="wrap"><table>
+<tr><th>Software</th><th>Exactly right</th><th>Score</th></tr>
+<tr><td>Kuartz</td><td>79.7%</td><td>84.2</td></tr>
+<tr><td>Keysh</td><td>78.1%</td><td>83.2</td></tr>
+<tr><td>Mixed In Key 11</td><td>77.2%</td><td>82.8</td></tr>
+<tr><td>Traktor Pro 4.1</td><td>69.1%</td><td>76.6</td></tr>
+</table></div>
+<p>The gaps between Keysh, Kuartz and Mixed In Key are inside the noise. Keysh never saw these tracks in training,
+and it was also tested on classical, rock, pop, electronic and hip-hop. Details are in the
+<a href="https://github.com/dmckean44/keysh#accuracy">README</a>.</p>
+
+<h2>License</h2>
+<p>Code MIT. Model weights CC BY-NC-SA 4.0, because some training data is non-commercial.</p>
+
+<footer>Made by dmckean44 with Claude Opus 5.5 (Anthropic).</footer>
+</main>
+</body>
+</html>
