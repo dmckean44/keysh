@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "keysh"
+version = "1.1.0"
+description = "The musical key of a song, its opening and its close, with how sure it is. Small CPU model."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT AND CC-BY-NC-SA-4.0"
+license-files = ["LICENSE", "LICENSES/*"]
+authors = [{ name = "dmckean44" }]
+keywords = ["music", "key detection", "mir", "dj", "camelot"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Analysis",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+]
+dependencies = ["numpy>=1.22", "soundfile>=0.12", "soxr>=0.3", "librosa>=0.10", "onnxruntime>=1.16"]
+
+[project.optional-dependencies]
+openvino = ["openvino>=2024.0"]
+test = ["pytest"]
+
+[project.scripts]
+keysh = "keysh.cli:main"
+
+[project.urls]
+Source = "https://github.com/dmckean44/keysh"
+Issues = "https://github.com/dmckean44/keysh/issues"
+Changelog = "https://github.com/dmckean44/keysh/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["keysh"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["research", "training", ".gitignore"]

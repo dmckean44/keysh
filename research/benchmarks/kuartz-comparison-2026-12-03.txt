@@ -1,0 +1,17 @@
+per-track scores that differ from the file: 0
+GiantSteps+ (566 tracks)
+  Kuartz           exactly right 79.7%  score 84.2
+  Keysh            exactly right 78.1%  score 83.2
+  Mixed In Key 11  exactly right 77.2%  score 82.8
+  Traktor Pro 4.1  exactly right 69.1%  score 76.6
+  Keysh - Kuartz: -0.9 (95% -2.6 to +0.7)
+  Keysh - Mixed In Key 11: +0.5 (95% -1.5 to +2.4)
+  Keysh - Traktor Pro 4.1: +6.6 (95% +4.4 to +8.8)
+original labels (565 tracks)
+  Kuartz           exactly right 72.6%  score 77.8
+  Keysh            exactly right 71.2%  score 77.1
+  Mixed In Key 11  exactly right 72.4%  score 78.0
+  Traktor Pro 4.1  exactly right 65.3%  score 73.2
+  Keysh - Kuartz: -0.7 (95% -2.4 to +0.9)
+  Keysh - Mixed In Key 11: -0.9 (95% -2.9 to +1.0)
+  Keysh - Traktor Pro 4.1: +3.9 (95% +1.9 to +6.1)
