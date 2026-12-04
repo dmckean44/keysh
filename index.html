@@ -7,24 +7,11 @@
 <meta name="description" content="Keysh estimates the musical key of audio files with a small model that runs on a CPU. Open source, pip install keysh.">
 <link rel="canonical" href="https://dmckean44.github.io/keysh/">
 <style>
-:root { --bg: #fbfaf7; --fg: #1f1d1a; --muted: #6a645b; --line: #e4dfd5; --accent: #9a4a12; --code: #f1ede5; }
-@media (prefers-color-scheme: dark) { :root { --bg: #161513; --fg: #ece8e1; --muted: #a39b8f; --line: #34302a; --accent: #e59a5e; --code: #23211d; } }
-body { background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0;
-       padding: 32px max(16px, env(safe-area-inset-left)) 64px max(16px, env(safe-area-inset-right)); }
-main { max-width: 720px; margin: 0 auto; }
-h1 { font-size: 2rem; margin: 0 0 .25rem; }
-h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
-p, li { max-width: 68ch; }
-a { color: var(--accent); }
-pre, code { background: var(--code); border-radius: 6px; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
-pre { padding: 12px 14px; overflow-x: auto; }
-code { padding: 1px 5px; }
-pre code { padding: 0; background: none; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; }
-th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
-th { color: var(--muted); font-weight: 600; }
-.wrap { overflow-x: auto; }
-footer { color: var(--muted); font-size: 14px; margin-top: 3rem; }
+body { max-width: 44em; margin: 2em auto; padding: 0 1em; line-height: 1.45; }
+pre { background: #f4f4f4; padding: .6em .8em; overflow-x: auto; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #ccc; padding: .25em .6em; text-align: left; }
+footer { margin-top: 3em; font-size: .9em; color: #555; }
 </style>
 </head>
 <body>
@@ -56,13 +43,13 @@ sharp. You can point it at a whole folder, get JSON with <code>--json</code>, an
 test</a> on the GiantSteps club-music previews, with every program's answer for every track. I ran Keysh on the same
 previews and scored it the same way:</p>
 
-<div class="wrap"><table>
+<table>
 <tr><th>Software</th><th>Exactly right</th><th>Score</th></tr>
 <tr><td>Kuartz</td><td>79.7%</td><td>84.2</td></tr>
 <tr><td>Keysh</td><td>78.1%</td><td>83.2</td></tr>
 <tr><td>Mixed In Key 11</td><td>77.2%</td><td>82.8</td></tr>
 <tr><td>Traktor Pro 4.1</td><td>69.1%</td><td>76.6</td></tr>
-</table></div>
+</table>
 
 <p>Keysh, Kuartz and Mixed In Key are too close to call on these tracks. Keysh never trained on them. The
 <a href="https://github.com/dmckean44/keysh#accuracy">README</a> has results on other kinds of music too, from
