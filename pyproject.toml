@@ -38,4 +38,4 @@ Changelog = "https://github.com/dmckean44/keysh/blob/main/CHANGELOG.md"
 packages = ["keysh"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["research", "training", ".gitignore"]
+exclude = ["research", "training", ".github", ".gitignore"]
