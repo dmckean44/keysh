@@ -13,8 +13,8 @@ Rebel Yell/07 - Crank Call.flac   E   12B   0.73 (parallel Em 0.19)   open E   c
 ```
 
 That line reads: E major (Camelot 12B) with probability 0.73, E minor next at 0.19, the song opens and ends in E, and
-the recording is 5 cents sharp. A low top probability, or a runner-up close behind it, is a hint to check the song by
-ear.
+the recording is 5 cents sharp. When the top probability is low, or a runner-up sits close behind it, that's a hint
+to check the song by ear.
 
 ## Install
 
@@ -142,21 +142,21 @@ usual jazz test set was part of the training data.
 ## How it works
 
 1. Keysh reads up to four 30-second excerpts: the first and last 30 seconds of music (silence at either end is
-   skipped) and two from the middle. Overlapping excerpts are merged. Songs under about 105 seconds, and anything a
-   minute or shorter, are read whole.
+   skipped) and two from the middle. Overlapping excerpts are merged, so songs under about 105 seconds are read
+   whole.
 2. Each excerpt becomes a log-compressed constant-Q spectrogram (librosa): 144 bins at 24 per octave from 41.2 Hz to
    2.6 kHz, about 5 frames a second. Drums are left in.
 3. A few convolution layers bring the spectrogram down to one row per semitone and fold it onto the 12 notes. Two more
    run around the circle of notes with the same weights at every note, so the network treats every key nearly alike:
    moving a song up a semitone moves its answers up a semitone, apart from small differences from the low and high
-   ends of the range. Averaged over the excerpt, this gives the 24 key probabilities and the 12 note shares. The
-   song's answers use all the excerpts; the opening and closing ones use only the first and last 30 seconds of the
-   music.
+   ends of the range. Averaged over time, this gives the 24 key probabilities and the 12 note shares. The network
+   runs three times per song: once over all the excerpts back to back for the song's answers, and once each over the
+   first and last 30 seconds of the music for the opening and closing.
 4. Tuning is measured separately from spectral peaks between 100 Hz and 2 kHz, averaging their offsets from A440 on a
    circle.
 
-On one CPU thread a song takes about 45 ms for the spectrogram, 50 ms for the network's three passes (the whole song,
-the opening and the closing) and 30 ms for tuning, plus decoding.
+On one CPU thread a song takes about 45 ms for the spectrogram, 50 ms for the three network passes and 30 ms for
+tuning, plus decoding.
 
 Training data and the details of each licence are in [MODEL_CARD.md](https://github.com/dmckean44/keysh/blob/main/MODEL_CARD.md).
 
