@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "keysh"
-version = "1.1.0"
+version = "1.2.0"
 description = "The musical key of a song, its opening and its close, with how sure it is. Small CPU model."
 readme = "README.md"
 requires-python = ">=3.9"

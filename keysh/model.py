@@ -3,9 +3,10 @@
   input    the natural log of 1 + a constant-Q spectrogram (librosa.cqt): mono audio at 22,050 Hz, 144 bins at 24 per
            octave from 41.2 Hz, hop 4,096 samples (about 5.4 frames a second). Not tuning-corrected (correcting it
            lowered the score).
-  network  keysh-128k.onnx: all-convolutional, 127,816 weights, input [1, 1, 144, T], output 24 logits (C major ..
-           B major, C minor .. B minor). Song = the network over all excerpts back to back (as trained); opening /
-           close = the first / last excerpt alone.
+  network  keysh-162k.onnx: pitch-equivariant convolutions (the same weights look at every key), about 162,000 weights,
+           input [1, 1, 144, T]; outputs 24 key logits (C major .. B major, C minor .. B minor), divided by TEMPERATURE
+           (calibrated on held-out songs), and 12 note shares (how much of the music is on each note, C .. B). Song =
+           the network over all excerpts back to back; opening / closing = the first / last 30 s of the music.
   tuning   a separate peak-based step: 8,192-point STFT, spectral peaks 100-2,000 Hz at least 20 dB over the frame
            median, parabolic interpolation, circular mean of their offsets from A440 (+ = sharp).
   runtimes ONNX Runtime (default) or OpenVINO on the CPU; both float32, identical keys.
@@ -16,13 +17,14 @@ from pathlib import Path
 
 import numpy as np
 
-MODEL = Path(__file__).resolve().parent / 'keysh-128k.onnx'
-MODEL_ID = 'keysh-128k-20261128'
+MODEL = Path(__file__).resolve().parent / 'keysh-162k.onnx'
+MODEL_ID = 'keysh-162k-20261207'
 SR, HOP, NB, BPO, FMIN = 22050, 4096, 144, 24, 41.2
+TEMPERATURE = 0.9                # the bundled model's calibration (key logits / 0.9); a custom model uses 1.0
 T_NFFT, T_HOP = 8192, 4096
 
 
-MODEL_SHA16 = 'e6c83d239c3a24ce'          # first 16 hex of keysh-128k.onnx's sha256
+MODEL_SHA16 = 'b3dc1a9780f796c1'          # first 16 hex of keysh-162k.onnx's sha256
 
 
 def model_id(sha16):
@@ -156,18 +158,27 @@ class Network:
                 rq = getattr(local, 'rq', None)
                 if rq is None:
                     rq = local.rq = c.create_infer_request()
-                return rq.infer([x])[c.output(0)]
+                r = rq.infer([x])
+                return [r[o] for o in c.outputs]
             self._run = run
         elif runtime == 'onnxruntime':
             import onnxruntime as ort
             so = ort.SessionOptions()
             so.intra_op_num_threads = threads
             s = ort.InferenceSession(data, so, providers=['CPUExecutionProvider'])
-            self._run = lambda x: s.run(None, {'frames': x})[0]
+            name = s.get_inputs()[0].name                 # 'x' in keysh-162k.onnx, 'frames' in the older model
+            self._run = lambda x: s.run(None, {name: x})
         else:
             raise ValueError(f'unknown runtime {runtime!r} (onnxruntime or openvino)')
-        self._run(np.zeros((1, 1, NB, 64), np.float32))   # load / compile once
+        self.temperature = TEMPERATURE if self.sha16 == MODEL_SHA16 else 1.0
+        self.has_notes = len(self._run(np.zeros((1, 1, NB, 64), np.float32))) >= 4   # load / compile once
+
+    def outputs(self, fr):
+        """[144, T] frames -> (24 key probabilities, 12 note shares C .. B or None for a key-only model)."""
+        out = self._run(np.ascontiguousarray(fr[None, None], np.float32))
+        keys = softmax(np.asarray(out[0], np.float64).ravel() / self.temperature)
+        return keys, (softmax(out[3]) if self.has_notes else None)   # outputs: key, home, notes, note shares
 
     def probabilities(self, fr):
         """[144, T] frames -> 24 key probabilities."""
-        return softmax(self._run(np.ascontiguousarray(fr[None, None], np.float32)))
+        return self.outputs(fr)[0]

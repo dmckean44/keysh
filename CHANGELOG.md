@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 (2026-12)
+
+- Keysh now uses a new, faster model that also works out how much of the music is on each of the 12 notes, for the
+  whole song and for its first and last 30 seconds (`r.notes`, `r.opening.notes`, `r.closing.notes`, and `notes` in
+  `--json`). Confidences are calibrated: when Keysh says 0.8, it's right about 80% of the time.
+- The opening and closing keys of a short song now come from its first and last 30 seconds, as for longer songs.
+- README and model card: every table re-measured with the new model.
+
 ## 1.1.0 (2026-12)
 
 - `--jobs N` analyses several files at once. The default is one per CPU core, at most 8; each job needs about 360 MB.
