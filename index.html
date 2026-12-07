@@ -19,10 +19,10 @@ footer { margin-top: 3em; font-size: .9em; color: #555; }
 <main>
 <h1>Keysh</h1>
 
-<p>Keysh estimates the musical key of an audio file. It's a small neural network (128,000 weights, a 0.5 MB file),
-and it takes about a tenth of a second per song on one CPU thread, plus the time to decode the audio. It also tells
-you how confident it is, what the next most likely key is, what key the first and last 30 seconds are in, and how far
-the recording is from A440 tuning.</p>
+<p>Keysh estimates the musical key of an audio file. It's a small neural network (162,000 weights, a 0.67 MB file),
+and it takes about an eighth of a second per song on one CPU thread, plus the time to decode the audio. It also tells
+you how confident it is, what the next most likely key is, what key the first and last 30 seconds are in, how much of
+the music is on each of the 12 notes, and how far the recording is from A440 tuning.</p>
 
 <p>The code is on <a href="https://github.com/dmckean44/keysh">GitHub</a> and the package is on
 <a href="https://pypi.org/project/keysh/">PyPI</a>.</p>
@@ -32,10 +32,9 @@ keysh song.flac</code></pre>
 
 <p>Output looks like this:</p>
 
-<pre><code>Rebel Yell/07 - Crank Call.flac   E   12B   0.40 (parallel Em 0.37)   open E   close Em   +5 cents</code></pre>
+<pre><code>Rebel Yell/07 - Crank Call.flac   E   12B   0.73 (parallel Em 0.19)   open E   close E   +5 cents</code></pre>
 
-<p>That's E major (12B on the Camelot wheel) with E minor close behind, opening in E and ending in E minor, 5 cents
-sharp. You can point it at a whole folder, get JSON with <code>--json</code>, and run several files at once with
+<p>That's E major (12B on the Camelot wheel) with E minor next, opening and ending in E, 5 cents sharp. You can point it at a whole folder, get JSON with <code>--json</code>, and run several files at once with
 <code>--jobs</code>. It reads FLAC, WAV, AIFF, OGG, Opus and MP3.</p>
 
 <h2>How accurate is it?</h2>
@@ -47,12 +46,13 @@ previews and scored it the same way:</p>
 <table>
 <tr><th>Software</th><th>Exactly right</th><th>Score</th></tr>
 <tr><td>Kuartz</td><td>79.7%</td><td>84.2</td></tr>
-<tr><td>Keysh</td><td>78.1%</td><td>83.2</td></tr>
+<tr><td>Keysh</td><td>78.3%</td><td>83.2</td></tr>
 <tr><td>Mixed In Key 11</td><td>77.2%</td><td>82.8</td></tr>
 <tr><td>Traktor Pro 4.1</td><td>69.1%</td><td>76.6</td></tr>
 </table>
 
-<p>Keysh, Kuartz and Mixed In Key are too close to call on these tracks. Keysh never trained on them. The
+<p>Keysh, Kuartz and Mixed In Key are too close to call on these tracks, and on the original 2015 labels for the
+same previews Keysh comes out slightly ahead. Keysh never trained on them. The
 <a href="https://github.com/dmckean44/keysh#accuracy">README</a> has results on other kinds of music too, from
 classical to hip-hop, and the <a href="https://github.com/dmckean44/keysh/blob/main/MODEL_CARD.md">model card</a>
 lists the training data.</p>
