@@ -25,6 +25,8 @@ pip install "keysh[openvino]"    # optional OpenVINO runtime, same results
 
 Python 3.9 or newer. No GPU needed. Keysh reads whatever libsndfile reads: FLAC, WAV, AIFF, OGG, Opus and MP3.
 
+The model file and its card are also on [Hugging Face](https://huggingface.co/dmckean44/keysh).
+
 ## Usage
 
 ```
